@@ -6,12 +6,13 @@ PR o push a main → GitHub Actions (CI) → checks en verde → merge → Rende
 
 ## Integración continua — `.github/workflows/ci.yml`
 
-Corre en cada Pull Request hacia `main` y en cada push a `main`, con dos jobs en paralelo:
+Corre en cada Pull Request hacia `main` y en cada push a `main`, con tres jobs en paralelo:
 
 | Job | Etapas |
 |---|---|
-| `backend` | `pnpm install --frozen-lockfile` (incluye `prisma generate`) → typecheck → tests → build → artefacto `backend-dist-<commit>` |
-| `client` | `pnpm install --frozen-lockfile` → build de Vite → artefacto `client-dist-<commit>` |
+| `backend` | install → ESLint → typecheck → tests con cobertura → build → artefacto `backend-dist-<commit>` |
+| `e2e` | Postgres descartable → install → binario de Cypress (en caché) → build → `pnpm e2e` → capturas como artefacto si falla |
+| `client` | install → ESLint → build de Vite → artefacto `client-dist-<commit>` |
 
 - Permisos mínimos (`contents: read`), caché de pnpm y tope de 10 minutos por job.
 - Un push nuevo a la misma rama cancela la corrida anterior.

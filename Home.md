@@ -8,6 +8,8 @@ Esta Wiki documenta **cómo trabajamos** (proceso y CI/CD). La documentación t�
 
 - [[Convenciones]]: ramas, commits, Issues, Pull Requests y tablero Kanban.
 - [[CI-CD]]: pipeline de GitHub Actions, protección de main y despliegue en Render.
+- [[Pruebas]]: linter, tests unitarios y pruebas E2E con Cypress.
+- [[Revisión por pares|Revisión-por-pares]]: cómo pedir y hacer una revisión.
 - [[Métricas]]: cómo medir la productividad del equipo.
 
 ## En el repositorio
